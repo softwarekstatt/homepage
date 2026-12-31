@@ -12,6 +12,7 @@ Der Text bleibt dabei in diesem öffentlichen Repository lesbar. Um ein Projekt 
 
 ```
 index.html      Startseite
+impressum.html  Impressum und Datenschutz
 projekte/       eine Seite pro Projekt
 projekte.js     Sichtbarkeit der Projekte
 site.js         Sprachwahl und Ausblenden

@@ -84,6 +84,11 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .others a:hover{box-shadow:0 10px 26px #17282d2b}
 .others p{color:var(--soft);margin-top:6px}
 
+.legal>*{max-width:68ch}
+.legal h2{font-size:1.3rem;margin-top:40px}
+.legal p{margin-top:12px}
+.legal a{color:var(--accent-text);overflow-wrap:anywhere}
+
 footer{background:var(--deep);color:#c4d5d8;font-size:15px;padding:28px max(20px,calc((100vw - 1160px)/2));display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
 @media(max-width:860px){
