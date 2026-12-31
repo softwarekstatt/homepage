@@ -1,384 +1,82 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-title-de="softwarekstatt – Software mit Sorgfalt gebaut" data-title-en="softwarekstatt – Software built with care">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>softwarekstatt.at — Demnächst verfügbar</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --accent: #58a6ff;
-      --accent2: #3fb950;
-      --muted: #8b949e;
-      --text: #e6edf3;
-      --text-dim: #c9d1d9;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    /* --- animated grid background --- */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 48px 48px;
-      opacity: 0.35;
-      z-index: 0;
-    }
-
-    /* --- subtle radial glow --- */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88,166,255,0.07) 0%, transparent 70%);
-      z-index: 0;
-    }
-
-    /* --- language switcher --- */
-    .lang-switcher {
-      position: fixed;
-      top: 1rem;
-      right: 1.25rem;
-      z-index: 10;
-      display: flex;
-      gap: 0.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.25rem;
-    }
-
-    .lang-btn {
-      background: none;
-      border: none;
-      border-radius: 5px;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      color: var(--muted);
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .lang-btn.active {
-      background: var(--accent);
-      color: #0d1117;
-    }
-
-    .lang-btn:not(.active):hover {
-      color: var(--text);
-    }
-
-    main {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-      text-align: center;
-    }
-
-    /* --- terminal badge --- */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 0.35rem 1rem;
-      font-size: 0.78rem;
-      color: var(--accent2);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 2rem;
-      font-family: 'Courier New', monospace;
-    }
-
-    .badge .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent2);
-      border-radius: 50%;
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.7); }
-    }
-
-    /* --- headline --- */
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    h1 .brand {
-      background: linear-gradient(135deg, var(--accent) 0%, #3fb950 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .tagline {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--muted);
-      margin-bottom: 3rem;
-      max-width: 520px;
-    }
-
-    /* --- skill pills --- */
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      justify-content: center;
-      margin-bottom: 3.5rem;
-      max-width: 680px;
-    }
-
-    .skill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.35rem 0.85rem;
-      font-size: 0.82rem;
-      color: var(--text-dim);
-      font-family: 'Courier New', monospace;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .skill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* --- info cards --- */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      max-width: 780px;
-      width: 100%;
-      margin-bottom: 3.5rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.25rem 1.5rem;
-      text-align: left;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    .card-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .card h3 {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-    }
-
-    .card p {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* --- construction block --- */
-    .construction {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 1.25rem 1.75rem;
-      max-width: 520px;
-      text-align: left;
-      font-family: 'Courier New', monospace;
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .construction .prompt { color: var(--accent2); }
-    .construction .cmd    { color: var(--text); }
-    .construction .comment { color: #6e7681; }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 1em;
-      background: var(--accent);
-      vertical-align: text-bottom;
-      animation: blink 1s step-end infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0; }
-    }
-
-    /* --- footer --- */
-    footer {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>softwarekstatt – Software mit Sorgfalt gebaut</title>
+  <meta name="description" content="Softwareentwicklung, Qualitätssicherung und Projektleitung aus Perg, Österreich. Eine Übersicht aktueller Projekte.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="projekte.js"></script>
+  <script src="site.js"></script>
 </head>
 <body>
-
-  <div class="lang-switcher">
-    <button class="lang-btn active" id="btn-de" onclick="setLang('de')">DE</button>
-    <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
-  </div>
+  <header>
+    <a class="brand" href="./">softwarekstatt</a>
+    <nav>
+      <a data-projects href="#projekte"><span lang="de">Projekte</span><span lang="en">Projects</span></a>
+      <a href="#ueber"><span lang="de">Über mich</span><span lang="en">About</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-lang="de" aria-pressed="true" aria-label="Deutsch">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+    </div>
+  </header>
 
   <main>
-
-    <!--div class="badge">
-      <span class="dot"></span>
-      <span data-de="im Aufbau" data-en="under construction">im Aufbau</span>
-    </div-->
-
-    <h1><span class="brand">softwarekstatt</span>.at</h1>
-    <p class="tagline"
-       data-de="Ein professionelles Software-Engineering-Portfolio wird hier gerade mit derselben Sorgfalt entwickelt wie produktionsreifer Code."
-       data-en="A professional software engineering portfolio is currently being crafted here with the same care as production-grade code.">
-      Ein professionelles Software-Engineering-Portfolio wird hier gerade mit derselben Sorgfalt entwickelt wie produktionsreifer Code.
-    </p>
-
-    <div class="skills">
-      <span class="skill">FH Hagenberg · BSc &amp; MSc</span>
-      <span class="skill" data-de="Offshore-Teamleitung" data-en="Offshore Team Lead">Offshore-Teamleitung</span>
-      <span class="skill">Scrum Master</span>
-      <span class="skill">Product Owner</span>
-      <span class="skill">Java</span>
-      <span class="skill">Angular</span>
-      <span class="skill">TypeScript</span>
-      <span class="skill">Playwright</span>
-      <span class="skill" data-de="Software QA" data-en="Software QA">Software QA</span>
-      <span class="skill" data-de="KI-Tools: Codex · Claude Code · LLMs" data-en="AI Tools: Codex · Claude Code · LLMs">KI-Tools: Codex · Claude Code · LLMs</span>
-      <span class="skill" data-de="Build-Pipelines: Jenkins · Azure DevOps" data-en="Build Pipelines: Jenkins · Azure DevOps">Build-Pipelines: Jenkins · Azure DevOps</span>
-    </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="card-icon">&#9733;</div>
-        <h3 data-de="Agile Führung" data-en="Agile Leadership">Agile Führung</h3>
-        <p  data-de="Erfahrung als Scrum Master &amp; Product Owner, inklusive Leitung von Offshore-Teams in Indien und Ghana."
-            data-en="Scrum Master &amp; Product Owner experience, including leading offshore teams in India and Ghana.">
-          Erfahrung als Scrum Master &amp; Product Owner, inklusive Leitung von Offshore-Teams in Indien und Ghana.
-        </p>
+    <section class="band dark hero">
+      <div>
+        <h1><span lang="de">Software, mit Sorgfalt gebaut.</span><span lang="en">Software, built with care.</span></h1>
+        <p class="lead"><span lang="de">Von der ersten Idee bis zum fertigen Produkt: Ich entwickle Anwendungen, prüfe ihre Qualität und führe die Teams, die daran arbeiten.</span><span lang="en">From the first idea to the finished product: I develop applications, check their quality and lead the teams working on them.</span></p>
+        <a class="btn" data-projects href="#projekte"><span lang="de">Projekte ansehen</span><span lang="en">View projects</span></a>
       </div>
-      <div class="card">
-        <div class="card-icon">&#9881;</div>
-        <h3 data-de="Softwareentwicklung" data-en="Engineering">Softwareentwicklung</h3>
-        <p  data-de="Langjährige Erfahrung in Java Front-/Backend- und Angular-Frontend-Entwicklung in Enterprise-Umgebungen."
-            data-en="Years of Java front-/backend and Angular frontend development in enterprise environments.">
-          Langjährige Erfahrung in Java Front-/Backend- und Angular-Frontend-Entwicklung in Enterprise-Umgebungen.
-        </p>
-      </div>
-      <div class="card">
-        <div class="card-icon">&#10003;</div>
-        <h3 data-de="Qualitätssicherung" data-en="Quality Assurance">Qualitätssicherung</h3>
-        <p  data-de="End-to-End-Testautomatisierung mit Playwright an einer umfangreichen Angular-Applikation."
-            data-en="End-to-end test automation with Playwright on large-scale Angular applications.">
-          End-to-End-Testautomatisierung mit Playwright an einer umfangreichen Angular-Applikation.
-        </p>
-      </div>
-    </div>
+      <figure><img src="assets/img/werkstatt.svg" width="620" height="460" alt=""></figure>
+    </section>
 
-    <div class="construction">
-      <div><span class="prompt">~$</span> <span class="cmd">git status</span></div>
-      <div class="comment"># On branch main</div>
-      <div class="comment" data-de="# In Bearbeitung: Portfolio-Aufbau" data-en="# Work in progress: portfolio build"># In Bearbeitung: Portfolio-Aufbau</div>
-      <div>&nbsp;</div>
-      <div><span class="prompt">~$</span> <span class="cmd">npm run build</span></div>
-      <div class="comment" data-de="# Etwas Großartiges wird kompiliert..." data-en="# Compiling something great..."># Etwas Großartiges wird kompiliert...</div>
-      <div>&nbsp;</div>
-      <div><span class="prompt">~$</span> <span class="cursor"></span></div>
-    </div>
+    <section class="band pale" id="projekte" data-projects>
+      <h2><span lang="de">Projekte</span><span lang="en">Projects</span></h2>
+      <div class="projects">
+        <a class="project" data-project="fotografie-crm" href="projekte/fotografie-crm.html">
+          <div class="pic"><div class="board" aria-hidden="true">
+        <b><span lang="de">Aufträge</span><span lang="en">Orders</span></b>
+        <div class="cols">
+          <div><span class="h"><span lang="de">Eingang</span><span lang="en">Inquiry</span></span><span class="job"><b><span lang="de">Familie</span><span lang="en">Family</span></b><i>12. 5.</i></span><span class="job"><b><span lang="de">Porträt</span><span lang="en">Portrait</span></b><i>19. 5.</i></span></div>
+          <div><span class="h"><span lang="de">Fixiert</span><span lang="en">Scheduled</span></span><span class="job"><b><span lang="de">Hochzeit</span><span lang="en">Wedding</span></b><i>24. 5.</i></span></div>
+          <div><span class="h">Shooting</span><span class="job now"><b><span lang="de">Produkte</span><span lang="en">Products</span></b><i><span lang="de">Heute</span><span lang="en">Today</span></i></span></div>
+          <div><span class="h"><span lang="de">Fertig</span><span lang="en">Done</span></span><span class="job"><b><span lang="de">Bewerbung</span><span lang="en">Job photo</span></b><i>2. 5.</i></span><span class="job"><b><span lang="de">Taufe</span><span lang="en">Christening</span></b><i>28. 4.</i></span></div>
+        </div>
+      </div></div>
+          <div class="text"><p class="kind"><span lang="de">Büro-Software für Fotostudios</span><span lang="en">Office software for photo studios</span></p><h3>Fotografie CRM</h3><p class="soft"><span lang="de">Kunden, Termine, Aufträge und Rechnungen an einem Ort – von der ersten Anfrage bis zur Bezahlung.</span><span lang="en">Customers, appointments, orders and invoices in one place, from first inquiry to payment.</span></p><span class="more"><span lang="de">Projekt ansehen</span><span lang="en">View project</span></span></div>
+        </a>
+        <a class="project" data-project="tarock-coach" href="projekte/tarock-coach.html">
+          <div class="pic tarock"><img src="assets/img/tarock-tipp.webp" width="878" height="675" alt=""></div>
+          <div class="text"><p class="kind"><span lang="de">Lernhilfe für Königrufen</span><span lang="en">Learning aid for Königrufen tarock</span></p><h3>Tarock Coach</h3><p class="soft"><span lang="de">Ein Begleiter für das Kartenspiel Königrufen, der Tipps gibt und verständlich erklärt, warum.</span><span lang="en">A companion for the Austrian card game Königrufen that gives tips and explains the reasons in plain words.</span></p><span class="more"><span lang="de">Projekt ansehen</span><span lang="en">View project</span></span></div>
+        </a>
+      </div>
+    </section>
 
+    <section class="band">
+      <h2><span lang="de">Was ich mache</span><span lang="en">What I do</span></h2>
+      <div class="three">
+        <div><h3><span lang="de">Software entwickeln</span><span lang="en">Developing software</span></h3><p><span lang="de">Langjährige Erfahrung mit Anwendungen für große Unternehmen, von der Bedienoberfläche bis zur Verarbeitung im Hintergrund.</span><span lang="en">Years of experience with applications for large companies, from the user interface to the processing behind it.</span></p></div>
+        <div><h3><span lang="de">Qualität sichern</span><span lang="en">Assuring quality</span></h3><p><span lang="de">Automatische Tests spielen nach, was Menschen in der Anwendung tun. So fallen Fehler auf, bevor sie jemanden stören.</span><span lang="en">Automated tests replay what people do in the application, so errors show up before they bother anyone.</span></p></div>
+        <div><h3><span lang="de">Teams führen</span><span lang="en">Leading teams</span></h3><p><span lang="de">Erfahrung als Scrum Master und Product Owner, auch in der Leitung von Teams in Indien und Ghana.</span><span lang="en">Experience as Scrum Master and Product Owner, including leading teams in India and Ghana.</span></p></div>
+      </div>
+    </section>
+
+    <section class="band dark about" id="ueber">
+      <div><h2><span lang="de">Über mich</span><span lang="en">About</span></h2><p class="lead"><span lang="de">Softwareentwickler aus Perg in Oberösterreich, mit einem Studium an der FH Hagenberg.</span><span lang="en">Software developer from Perg in Upper Austria, with degrees from FH Hagenberg.</span></p></div>
+      <dl class="facts">
+        <dt><span lang="de">Ausbildung</span><span lang="en">Education</span></dt><dd>FH Hagenberg, BSc &amp; MSc</dd>
+        <dt><span lang="de">Rollen</span><span lang="en">Roles</span></dt><dd><span lang="de">Softwareentwicklung, Qualitätssicherung, Scrum Master, Product Owner, Teamleitung</span><span lang="en">Software development, quality assurance, Scrum Master, Product Owner, team lead</span></dd>
+        <dt><span lang="de">Werkzeuge</span><span lang="en">Tools</span></dt><dd><span lang="de">Java, Angular, TypeScript, Playwright, Jenkins, Azure DevOps und KI-Werkzeuge</span><span lang="en">Java, Angular, TypeScript, Playwright, Jenkins, Azure DevOps and AI tools</span></dd>
+      </dl>
+    </section>
   </main>
 
   <footer>
-    &copy; 2026 <a href="https://www.softwarekstatt.at">softwarekstatt.at</a>
-    <span data-de="&mdash; Perg, Österreich" data-en="&mdash; Perg, Austria">&mdash; Perg, Österreich</span>
+    <span>&copy; 2026 softwarekstatt.at</span>
+    <span lang="de">Perg, Österreich</span><span lang="en">Perg, Austria</span>
   </footer>
-
-  <script>
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll('[data-de][data-en]').forEach(el => {
-        el.innerHTML = el.dataset[lang];
-      });
-
-      document.title = lang === 'de'
-        ? 'softwarekstatt.at — Demnächst verfügbar'
-        : 'softwarekstatt.at — Coming Soon';
-
-      document.getElementById('btn-de').classList.toggle('active', lang === 'de');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-
-      localStorage.setItem('lang', lang);
-    }
-
-    // restore saved preference, default to DE
-    const saved = localStorage.getItem('lang');
-    if (saved && saved !== 'de') setLang(saved);
-  </script>
-
 </body>
 </html>

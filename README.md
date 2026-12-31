@@ -1,32 +1,26 @@
-﻿# softwarekstatt.at — Homepage
+# softwarekstatt.at – Homepage
 
-Landing page for [www.softwarekstatt.at](https://www.softwarekstatt.at), serving as an "under construction" placeholder while the full portfolio is being built.
+Statische Website für [www.softwarekstatt.at](https://www.softwarekstatt.at): Startseite mit Projektübersicht und je eine Seite pro Projekt, auf Deutsch und Englisch. Kein Build-Schritt, keine externen Abhängigkeiten.
 
-## Overview
+## Projekte ein- und ausblenden
 
-A single-file static HTML page with no external dependencies. It communicates a professional software engineering identity to visitors before the full site launches.
+In `projekte.js` den Wert des Projekts auf `true` (sichtbar) oder `false` (ausgeblendet) setzen. Ausgeblendet verschwinden Karte und Links, und die Projektseite leitet zur Startseite um.
 
-## Features
+Der Text bleibt dabei in diesem öffentlichen Repository lesbar. Um ein Projekt ganz zu entfernen, zusätzlich `projekte/<name>.html`, seine Karte in `index.html`, seine Links unter „Weitere Projekte“ und seine Bilder löschen.
 
-- **Bilingual (DE / EN):** German is shown by default; visitors can switch to English via a toggle in the top-right corner. The chosen language is persisted in `localStorage`.
-- **Skill pills:** Key technologies and roles at a glance — Java, Angular, TypeScript, Playwright, Software QA, Scrum Master, Product Owner, Offshore Team Lead, FH Hagenberg BSc & MSc.
-- **Info cards:** Three cards covering the main professional areas — Software Engineering, Quality Assurance, and Agile Leadership.
-- **Terminal block:** An animated terminal snippet reinforces the developer aesthetic, complete with a blinking cursor.
-- **Dark developer theme:** GitHub-inspired dark palette with a subtle grid background, blue-to-green gradient headline, and hover effects on cards and skill pills.
-- **Responsive layout:** Fluid typography via `clamp()` and CSS Grid — works on mobile and desktop without media queries.
-
-## File structure
+## Dateien
 
 ```
-index.html   # entire page — markup, styles, and language-switch script
-README.md    # this file
+index.html      Startseite
+projekte/       eine Seite pro Projekt
+projekte.js     Sichtbarkeit der Projekte
+site.js         Sprachwahl und Ausblenden
+style.css       Gestaltung
+assets/         Bilder und Schrift (Manrope, OFL)
 ```
 
-## Deployment
+Texte stehen immer paarweise im HTML: `<span lang="de">…</span><span lang="en">…</span>`.
 
-Drop `index.html` onto any static hosting provider (e.g. GitHub Pages, Netlify, a plain web server). No build step required.
+## Neues Projekt
 
-## Owner
-
-Gerald Gertle — Perg, Österreich
-FH Hagenberg, BSc & MSc Software Engineering
+Eine bestehende Seite in `projekte/` kopieren, `data-page` anpassen, in `projekte.js` eintragen, eine Karte in `index.html` ergänzen und auf den anderen Projektseiten verlinken.
